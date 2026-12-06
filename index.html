@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ATØME</title>
+  <meta name="description" content="ATØME : streetwear noir et blanc. T-shirts et pull en quantités limitées.">
+  <meta property="og:title" content="ATØME">
+  <meta property="og:description" content="Ce que l’on porte pour gravir, même sans quitter le sol.">
+  <link rel="icon" href="logo-atome.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Michroma&family=JetBrains+Mono:wght@400;500&family=Kaushan+Script&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style(1).css">
+  <link rel="stylesheet" href="cart.css">
+  <style>
+    .news {
+      width: 100%;
+      max-width: 400px
+    }
+
+    .news .consent {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 11px;
+      color: var(--mute, #9a9a9a);
+      margin-bottom: 12px
+    }
+
+    .news .consent input {
+      margin-top: 3px
+    }
+
+    .news .row {
+      display: flex;
+      border-bottom: 1px solid var(--line, #f2f2f0)
+    }
+
+    .news input[type=email] {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      padding: 10px 0
+    }
+
+    .news input[type=email]:focus-visible {
+      outline: none
+    }
+
+    .news input[type=text] {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      padding: 10px 0
+    }
+
+    .news input[type=text]:focus-visible {
+      outline: none
+    }
+
+    .news button {
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 10px 0 10px 16px
+    }
+
+    .news button:hover {
+      text-decoration: underline
+    }
+
+    .news button:disabled {
+      opacity: .5;
+      cursor: default
+    }
+
+    #msg {
+      margin: 12px 0 0;
+      min-height: 1.4em
+    }
+
+    /* ===== INTRO ===== */
+    html.intro-lock {
+      overscroll-behavior: none
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #000;
+      touch-action: none;
+      overflow: hidden
+    }
+
+    .intro.go {
+      background: transparent
+    }
+
+    .intro svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .intro .enter {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      translate: -50% 0;
+      rotate: -3deg;
+      font-family: var(--script);
+      font-size: clamp(22px, 4vw, 32px);
+      color: #fff;
+      background: none;
+      border: 1px solid #fff;
+      padding: 12px 30px;
+      cursor: pointer;
+      white-space: nowrap;
+      opacity: 0;
+      animation: enterIn 1s .5s ease forwards;
+      transition: background .2s, color .2s
+    }
+
+    .intro .enter:hover {
+      background: #fff;
+      color: #000
+    }
+
+    .intro .enter:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px
+    }
+
+    .intro.go .enter {
+      animation: none;
+      opacity: 0;
+      transition: opacity .25s;
+      pointer-events: none
+    }
+
+    @keyframes enterIn {
+      to {
+        opacity: 1
+      }
+    }
+  </style>
+<script src="boutique.js"></script>
+</head>
+
+<body>
+  <div class="intro" id="intro" role="dialog" aria-label="Introduction ATØME">
+    <svg id="introSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+      viewBox="0 0 1254 1254" aria-hidden="true">
+      <defs>
+        <clipPath id="introHole">
+          <path clip-rule="evenodd"
+            d="M-40000 -40000H40000V40000H-40000Z M568.04 564.87C567.70 564.71 566.98 564.39 566.61 563.86C566.24 563.34 566.03 562.55 565.82 561.73C565.62 560.92 565.49 559.94 565.39 558.98C565.29 558.03 565.26 557.00 565.23 556.00C565.20 555.00 565.21 554.00 565.21 553.00C565.20 552.00 565.21 551.00 565.20 550.00C565.20 549.00 565.20 548.00 565.19 547.00C565.19 546.00 565.19 545.00 565.19 544.00C565.19 543.00 565.19 542.00 565.19 541.00C565.20 540.00 565.20 539.00 565.20 538.00C565.20 537.00 565.20 536.00 565.20 535.00C565.19 534.00 565.17 533.00 565.20 532.00C565.22 531.00 565.23 529.97 565.34 529.02C565.44 528.08 565.61 527.14 565.82 526.32C566.02 525.49 566.26 524.78 566.56 524.08C566.86 523.39 567.22 522.75 567.62 522.15C568.02 521.54 568.48 520.99 568.97 520.47C569.46 519.96 570.00 519.48 570.56 519.04C571.12 518.60 571.72 518.21 572.35 517.85C572.98 517.49 573.65 517.16 574.36 516.87C575.07 516.58 575.82 516.34 576.60 516.12C577.39 515.90 578.22 515.74 579.05 515.58C579.88 515.41 580.75 515.25 581.59 515.13C582.43 515.01 583.20 514.91 584.10 514.85C585.00 514.79 586.02 514.79 587.00 514.77C587.99 514.76 589.00 514.77 590.00 514.77C591.00 514.77 592.00 514.77 593.00 514.77C594.00 514.77 595.00 514.76 596.00 514.76C597.00 514.75 598.00 514.74 599.00 514.74C600.00 514.73 601.00 514.73 602.00 514.72C603.00 514.72 604.00 514.72 605.00 514.72C606.00 514.72 607.00 514.72 608.00 514.72C609.00 514.72 610.00 514.72 611.00 514.72C612.00 514.71 613.00 514.71 614.00 514.72C615.00 514.72 616.00 514.73 617.00 514.74C618.00 514.75 619.00 514.77 620.00 514.77C621.00 514.78 622.00 514.79 623.00 514.79C624.00 514.79 625.00 514.78 626.00 514.78C627.00 514.78 628.00 514.77 629.00 514.77C630.00 514.77 631.00 514.77 632.00 514.77C633.00 514.78 634.04 514.78 634.99 514.82C635.95 514.85 637.09 514.82 637.72 514.99C638.36 515.17 638.81 515.51 638.80 515.88C638.79 516.24 638.15 516.76 637.67 517.18C637.19 517.61 636.52 518.02 635.94 518.44C635.36 518.86 634.78 519.27 634.19 519.69C633.60 520.10 633.01 520.51 632.42 520.92C631.82 521.33 631.23 521.72 630.63 522.13C630.03 522.53 629.44 522.94 628.85 523.35C628.25 523.76 627.67 524.16 627.08 524.58C626.50 524.99 625.91 525.42 625.33 525.84C624.75 526.25 624.17 526.67 623.58 527.08C623.00 527.49 622.39 527.89 621.80 528.30C621.21 528.71 620.62 529.12 620.03 529.53C619.44 529.94 618.85 530.36 618.26 530.77C617.67 531.18 617.08 531.58 616.49 531.99C615.90 532.40 615.31 532.80 614.73 533.22C614.15 533.64 613.57 534.07 612.99 534.49C612.42 534.92 611.85 535.35 611.26 535.76C610.68 536.18 610.08 536.58 609.49 536.98C608.89 537.39 608.28 537.78 607.67 538.17C607.07 538.57 606.46 538.96 605.86 539.36C605.25 539.75 604.65 540.14 604.05 540.54C603.45 540.95 602.86 541.36 602.26 541.77C601.67 542.17 601.08 542.58 600.49 542.99C599.90 543.40 599.32 543.81 598.73 544.22C598.14 544.63 597.54 545.04 596.95 545.45C596.37 545.87 595.79 546.28 595.21 546.70C594.63 547.12 594.06 547.55 593.48 547.98C592.90 548.40 592.32 548.82 591.73 549.23C591.15 549.64 590.55 550.05 589.96 550.46C589.37 550.87 588.79 551.28 588.20 551.69C587.61 552.10 587.02 552.52 586.42 552.92C585.83 553.33 585.23 553.72 584.63 554.12C584.03 554.53 583.44 554.94 582.84 555.34C582.25 555.75 581.65 556.15 581.06 556.55C580.46 556.96 579.87 557.37 579.28 557.78C578.70 558.20 578.13 558.62 577.55 559.03C576.96 559.45 576.38 559.89 575.79 560.30C575.20 560.71 574.60 561.10 574.00 561.50C573.40 561.90 572.81 562.31 572.21 562.71C571.62 563.12 571.03 563.57 570.43 563.92C569.83 564.27 569.03 564.67 568.63 564.82C568.23 564.98 568.37 565.04 568.04 564.87ZM646.63 573.08C645.92 573.20 644.91 573.36 643.97 573.45C643.03 573.53 641.99 573.57 641.00 573.60C640.01 573.63 639.00 573.62 638.00 573.62C637.00 573.62 636.00 573.61 635.00 573.60C634.00 573.60 633.00 573.59 632.00 573.58C631.00 573.57 630.00 573.56 629.00 573.56C628.00 573.55 627.00 573.55 626.00 573.54C625.00 573.54 624.00 573.54 623.00 573.54C622.00 573.54 621.00 573.55 620.00 573.55C619.00 573.55 618.00 573.56 617.00 573.57C616.00 573.57 615.00 573.58 614.00 573.59C613.00 573.59 612.00 573.60 611.00 573.60C610.00 573.61 609.00 573.61 608.00 573.61C607.00 573.61 606.00 573.60 605.00 573.60C604.00 573.59 603.00 573.59 602.00 573.58C601.00 573.57 600.00 573.57 599.00 573.56C598.00 573.55 596.96 573.57 596.01 573.53C595.06 573.49 593.91 573.50 593.32 573.32C592.72 573.13 592.37 572.78 592.44 572.42C592.50 572.07 593.20 571.59 593.70 571.18C594.20 570.77 594.86 570.36 595.45 569.95C596.03 569.54 596.64 569.13 597.22 568.72C597.81 568.30 598.38 567.87 598.96 567.46C599.54 567.04 600.13 566.62 600.71 566.21C601.30 565.79 601.88 565.38 602.47 564.97C603.07 564.57 603.66 564.15 604.26 563.75C604.86 563.35 605.46 562.96 606.06 562.56C606.67 562.17 607.28 561.78 607.88 561.38C608.48 560.99 609.08 560.58 609.68 560.18C610.27 559.77 610.86 559.36 611.44 558.95C612.03 558.54 612.61 558.11 613.20 557.69C613.78 557.28 614.37 556.87 614.96 556.45C615.54 556.04 616.13 555.62 616.71 555.20C617.29 554.79 617.87 554.37 618.46 553.96C619.04 553.55 619.64 553.14 620.22 552.72C620.81 552.31 621.39 551.89 621.98 551.48C622.57 551.07 623.17 550.66 623.77 550.26C624.37 549.86 624.99 549.48 625.60 549.09C626.20 548.70 626.80 548.31 627.41 547.91C628.01 547.51 628.61 547.11 629.21 546.71C629.81 546.31 630.42 545.91 631.01 545.50C631.61 545.10 632.20 544.71 632.79 544.29C633.37 543.88 633.94 543.44 634.52 543.02C635.10 542.59 635.68 542.17 636.25 541.75C636.83 541.33 637.41 540.91 637.99 540.49C638.57 540.07 639.15 539.64 639.74 539.22C640.32 538.81 640.91 538.41 641.50 538.00C642.09 537.59 642.68 537.18 643.27 536.77C643.86 536.36 644.46 535.96 645.05 535.54C645.63 535.13 646.20 534.70 646.78 534.29C647.36 533.87 647.95 533.45 648.54 533.04C649.13 532.63 649.73 532.23 650.33 531.83C650.93 531.43 651.53 531.02 652.13 530.63C652.73 530.23 653.33 529.84 653.93 529.44C654.54 529.04 655.14 528.64 655.74 528.24C656.34 527.84 656.93 527.36 657.51 527.03C658.09 526.70 658.71 526.25 659.22 526.26C659.73 526.27 660.21 526.61 660.54 527.11C660.87 527.61 661.06 528.42 661.20 529.24C661.34 530.06 661.36 531.05 661.39 532.01C661.42 532.97 661.40 534.00 661.40 535.00C661.40 536.00 661.39 537.00 661.39 538.00C661.40 539.00 661.40 540.00 661.41 541.00C661.41 542.00 661.42 543.00 661.43 544.00C661.43 545.00 661.44 546.00 661.44 547.00C661.45 548.00 661.45 549.00 661.45 550.00C661.46 551.00 661.46 552.00 661.46 553.00C661.46 554.00 661.48 555.02 661.46 555.99C661.43 556.97 661.41 557.97 661.31 558.86C661.21 559.75 661.04 560.52 660.85 561.32C660.67 562.12 660.46 562.93 660.18 563.66C659.91 564.39 659.57 565.07 659.20 565.70C658.83 566.33 658.41 566.90 657.95 567.44C657.49 567.98 656.97 568.48 656.42 568.94C655.88 569.39 655.30 569.80 654.69 570.18C654.07 570.56 653.41 570.89 652.72 571.20C652.03 571.51 651.30 571.79 650.55 572.04C649.80 572.29 648.86 572.54 648.21 572.72C647.56 572.89 647.34 572.96 646.63 573.08Z" />
+        </clipPath>
+      </defs>
+      <g clip-path="url(#introHole)">
+        <rect x="-40000" y="-40000" width="80000" height="80000" fill="#000" />
+        <image href="logo-atome-blanc.png" x="0" y="0" width="1254" height="1254" />
+      </g>
+      <path
+        d="M568.04 564.87C567.70 564.71 566.98 564.39 566.61 563.86C566.24 563.34 566.03 562.55 565.82 561.73C565.62 560.92 565.49 559.94 565.39 558.98C565.29 558.03 565.26 557.00 565.23 556.00C565.20 555.00 565.21 554.00 565.21 553.00C565.20 552.00 565.21 551.00 565.20 550.00C565.20 549.00 565.20 548.00 565.19 547.00C565.19 546.00 565.19 545.00 565.19 544.00C565.19 543.00 565.19 542.00 565.19 541.00C565.20 540.00 565.20 539.00 565.20 538.00C565.20 537.00 565.20 536.00 565.20 535.00C565.19 534.00 565.17 533.00 565.20 532.00C565.22 531.00 565.23 529.97 565.34 529.02C565.44 528.08 565.61 527.14 565.82 526.32C566.02 525.49 566.26 524.78 566.56 524.08C566.86 523.39 567.22 522.75 567.62 522.15C568.02 521.54 568.48 520.99 568.97 520.47C569.46 519.96 570.00 519.48 570.56 519.04C571.12 518.60 571.72 518.21 572.35 517.85C572.98 517.49 573.65 517.16 574.36 516.87C575.07 516.58 575.82 516.34 576.60 516.12C577.39 515.90 578.22 515.74 579.05 515.58C579.88 515.41 580.75 515.25 581.59 515.13C582.43 515.01 583.20 514.91 584.10 514.85C585.00 514.79 586.02 514.79 587.00 514.77C587.99 514.76 589.00 514.77 590.00 514.77C591.00 514.77 592.00 514.77 593.00 514.77C594.00 514.77 595.00 514.76 596.00 514.76C597.00 514.75 598.00 514.74 599.00 514.74C600.00 514.73 601.00 514.73 602.00 514.72C603.00 514.72 604.00 514.72 605.00 514.72C606.00 514.72 607.00 514.72 608.00 514.72C609.00 514.72 610.00 514.72 611.00 514.72C612.00 514.71 613.00 514.71 614.00 514.72C615.00 514.72 616.00 514.73 617.00 514.74C618.00 514.75 619.00 514.77 620.00 514.77C621.00 514.78 622.00 514.79 623.00 514.79C624.00 514.79 625.00 514.78 626.00 514.78C627.00 514.78 628.00 514.77 629.00 514.77C630.00 514.77 631.00 514.77 632.00 514.77C633.00 514.78 634.04 514.78 634.99 514.82C635.95 514.85 637.09 514.82 637.72 514.99C638.36 515.17 638.81 515.51 638.80 515.88C638.79 516.24 638.15 516.76 637.67 517.18C637.19 517.61 636.52 518.02 635.94 518.44C635.36 518.86 634.78 519.27 634.19 519.69C633.60 520.10 633.01 520.51 632.42 520.92C631.82 521.33 631.23 521.72 630.63 522.13C630.03 522.53 629.44 522.94 628.85 523.35C628.25 523.76 627.67 524.16 627.08 524.58C626.50 524.99 625.91 525.42 625.33 525.84C624.75 526.25 624.17 526.67 623.58 527.08C623.00 527.49 622.39 527.89 621.80 528.30C621.21 528.71 620.62 529.12 620.03 529.53C619.44 529.94 618.85 530.36 618.26 530.77C617.67 531.18 617.08 531.58 616.49 531.99C615.90 532.40 615.31 532.80 614.73 533.22C614.15 533.64 613.57 534.07 612.99 534.49C612.42 534.92 611.85 535.35 611.26 535.76C610.68 536.18 610.08 536.58 609.49 536.98C608.89 537.39 608.28 537.78 607.67 538.17C607.07 538.57 606.46 538.96 605.86 539.36C605.25 539.75 604.65 540.14 604.05 540.54C603.45 540.95 602.86 541.36 602.26 541.77C601.67 542.17 601.08 542.58 600.49 542.99C599.90 543.40 599.32 543.81 598.73 544.22C598.14 544.63 597.54 545.04 596.95 545.45C596.37 545.87 595.79 546.28 595.21 546.70C594.63 547.12 594.06 547.55 593.48 547.98C592.90 548.40 592.32 548.82 591.73 549.23C591.15 549.64 590.55 550.05 589.96 550.46C589.37 550.87 588.79 551.28 588.20 551.69C587.61 552.10 587.02 552.52 586.42 552.92C585.83 553.33 585.23 553.72 584.63 554.12C584.03 554.53 583.44 554.94 582.84 555.34C582.25 555.75 581.65 556.15 581.06 556.55C580.46 556.96 579.87 557.37 579.28 557.78C578.70 558.20 578.13 558.62 577.55 559.03C576.96 559.45 576.38 559.89 575.79 560.30C575.20 560.71 574.60 561.10 574.00 561.50C573.40 561.90 572.81 562.31 572.21 562.71C571.62 563.12 571.03 563.57 570.43 563.92C569.83 564.27 569.03 564.67 568.63 564.82C568.23 564.98 568.37 565.04 568.04 564.87ZM646.63 573.08C645.92 573.20 644.91 573.36 643.97 573.45C643.03 573.53 641.99 573.57 641.00 573.60C640.01 573.63 639.00 573.62 638.00 573.62C637.00 573.62 636.00 573.61 635.00 573.60C634.00 573.60 633.00 573.59 632.00 573.58C631.00 573.57 630.00 573.56 629.00 573.56C628.00 573.55 627.00 573.55 626.00 573.54C625.00 573.54 624.00 573.54 623.00 573.54C622.00 573.54 621.00 573.55 620.00 573.55C619.00 573.55 618.00 573.56 617.00 573.57C616.00 573.57 615.00 573.58 614.00 573.59C613.00 573.59 612.00 573.60 611.00 573.60C610.00 573.61 609.00 573.61 608.00 573.61C607.00 573.61 606.00 573.60 605.00 573.60C604.00 573.59 603.00 573.59 602.00 573.58C601.00 573.57 600.00 573.57 599.00 573.56C598.00 573.55 596.96 573.57 596.01 573.53C595.06 573.49 593.91 573.50 593.32 573.32C592.72 573.13 592.37 572.78 592.44 572.42C592.50 572.07 593.20 571.59 593.70 571.18C594.20 570.77 594.86 570.36 595.45 569.95C596.03 569.54 596.64 569.13 597.22 568.72C597.81 568.30 598.38 567.87 598.96 567.46C599.54 567.04 600.13 566.62 600.71 566.21C601.30 565.79 601.88 565.38 602.47 564.97C603.07 564.57 603.66 564.15 604.26 563.75C604.86 563.35 605.46 562.96 606.06 562.56C606.67 562.17 607.28 561.78 607.88 561.38C608.48 560.99 609.08 560.58 609.68 560.18C610.27 559.77 610.86 559.36 611.44 558.95C612.03 558.54 612.61 558.11 613.20 557.69C613.78 557.28 614.37 556.87 614.96 556.45C615.54 556.04 616.13 555.62 616.71 555.20C617.29 554.79 617.87 554.37 618.46 553.96C619.04 553.55 619.64 553.14 620.22 552.72C620.81 552.31 621.39 551.89 621.98 551.48C622.57 551.07 623.17 550.66 623.77 550.26C624.37 549.86 624.99 549.48 625.60 549.09C626.20 548.70 626.80 548.31 627.41 547.91C628.01 547.51 628.61 547.11 629.21 546.71C629.81 546.31 630.42 545.91 631.01 545.50C631.61 545.10 632.20 544.71 632.79 544.29C633.37 543.88 633.94 543.44 634.52 543.02C635.10 542.59 635.68 542.17 636.25 541.75C636.83 541.33 637.41 540.91 637.99 540.49C638.57 540.07 639.15 539.64 639.74 539.22C640.32 538.81 640.91 538.41 641.50 538.00C642.09 537.59 642.68 537.18 643.27 536.77C643.86 536.36 644.46 535.96 645.05 535.54C645.63 535.13 646.20 534.70 646.78 534.29C647.36 533.87 647.95 533.45 648.54 533.04C649.13 532.63 649.73 532.23 650.33 531.83C650.93 531.43 651.53 531.02 652.13 530.63C652.73 530.23 653.33 529.84 653.93 529.44C654.54 529.04 655.14 528.64 655.74 528.24C656.34 527.84 656.93 527.36 657.51 527.03C658.09 526.70 658.71 526.25 659.22 526.26C659.73 526.27 660.21 526.61 660.54 527.11C660.87 527.61 661.06 528.42 661.20 529.24C661.34 530.06 661.36 531.05 661.39 532.01C661.42 532.97 661.40 534.00 661.40 535.00C661.40 536.00 661.39 537.00 661.39 538.00C661.40 539.00 661.40 540.00 661.41 541.00C661.41 542.00 661.42 543.00 661.43 544.00C661.43 545.00 661.44 546.00 661.44 547.00C661.45 548.00 661.45 549.00 661.45 550.00C661.46 551.00 661.46 552.00 661.46 553.00C661.46 554.00 661.48 555.02 661.46 555.99C661.43 556.97 661.41 557.97 661.31 558.86C661.21 559.75 661.04 560.52 660.85 561.32C660.67 562.12 660.46 562.93 660.18 563.66C659.91 564.39 659.57 565.07 659.20 565.70C658.83 566.33 658.41 566.90 657.95 567.44C657.49 567.98 656.97 568.48 656.42 568.94C655.88 569.39 655.30 569.80 654.69 570.18C654.07 570.56 653.41 570.89 652.72 571.20C652.03 571.51 651.30 571.79 650.55 572.04C649.80 572.29 648.86 572.54 648.21 572.72C647.56 572.89 647.34 572.96 646.63 573.08Z"
+        fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" />
+    </svg>
+    <button class="enter" id="enter" type="button">You can-Come back.</button>
+  </div>
+  <script>
+    /* Intro : une fois par session. Ajoute ?intro à l'adresse pour la revoir. */
+    (function () {
+      var root = document.documentElement, intro = document.getElementById('intro'), seen = false;
+      try {seen = sessionStorage.getItem('atome_intro') === '1' && location.search.indexOf('intro') < 0;} catch (e) { }
+      if (seen) {intro.remove(); return;}
+      root.classList.add('intro-lock');
+      var svg = document.getElementById('introSvg'), btn = document.getElementById('enter');
+      var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      /* Géométrie du logo (en pixels de logo-atome.png, 1254 x 1254) */
+      var IMG_C = {x: 627, y: 545};      /* centre visuel de la marque */
+      var TOP = 215, BOT = 880;          /* haut et bas de l'étoile verticale */
+      var TARGET = {x: 583, y: 533}, R = 18;/* centre et rayon de la plus grande poche du Ø (intérieur) */
+      var MARGIN = 5;                 /* marge de sécurité en px d'image */
+      var DURATION = 2800;            /* durée du déplacement en ms */
+      var vw, vh, k0, k1, S, C0;
+      function layout() {
+        vw = innerWidth; vh = innerHeight;
+        var L = Math.min(640, vw * .86, (vh * .88 - 100) / (BOT - TOP) * 1254);
+        k0 = L / 1254;
+        var total = (BOT - TOP) * k0 + 24 + 56, top = (vh - total) / 2;
+        var oy = top + (IMG_C.y - TOP) * k0;                 /* hauteur du Ø à l'écran */
+        C0 = {x: IMG_C.x, y: IMG_C.y - (oy - vh / 2) / k0};
+        k1 = (Math.hypot(vw, vh) / 2) / (R - MARGIN);          /* à l'arrivée, l'écran entier tient dans le Ø */
+        S = k1 / k0;
+        btn.style.top = (top + (BOT - TOP) * k0 + 24) + 'px';
+        cam(C0.x, C0.y, k0);
+      }
+      function cam(cx, cy, k) {var w = vw / k, h = vh / k; svg.setAttribute('viewBox', (cx - w / 2) + ' ' + (cy - h / 2) + ' ' + w + ' ' + h);}
+      function done() {
+        intro.remove(); root.classList.remove('intro-lock');
+        removeEventListener('scroll', lock); removeEventListener('resize', layout);
+        try {sessionStorage.setItem('atome_intro', '1');} catch (e) { }
+      }
+      function lock() {scrollTo(0, 0);}
+      addEventListener('scroll', lock); addEventListener('resize', layout);
+      layout();
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        if (reduce) {done(); return;}
+        intro.classList.add('go');       /* l'intérieur du Ø devient transparent : on voit le site derrière */
+        var t0 = performance.now();
+        (function frame(now) {
+          var p = Math.min(1, (now - t0) / DURATION);
+          var sm = p * p * (3 - 2 * p), q = .5 * p + .5 * sm;               /* départ doux */
+          var k = k0 / (1 - q * (1 - 1 / S));                         /* avance à vitesse constante vers le Ø */
+          var f = k0 / k;
+          cam(TARGET.x + (C0.x - TARGET.x) * f, TARGET.y + (C0.y - TARGET.y) * f, k);
+          if (p < 1) requestAnimationFrame(frame); else done();
+        })(t0);
+      });
+    })();
+  </script>
+  <div class="bar">Quantités limitées par taille.</div>
+  <header>
+    <a class="brand" href="#" aria-label="ATØME, accueil"><img src="logo-atome.png" alt="ATØME"></a>
+    <nav><a href="#collection">Collection</a><a href="#univers">Univers</a><a href="#contact">Contact</a></nav>
+    <div class="tools">
+      <a class="cartlink snipcart-checkout" href="#" aria-label="Voir le panier"><svg width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 7h14l-1 13H6z" />
+          <path d="M9 7a3 3 0 0 1 6 0" />
+        </svg><span class="snipcart-items-count">0</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <img class="poster art" src="atome_fond_transparent_blanc.png" alt="ATØME : une antenne au sommet d’une montagne dans les nuages">
+      <p class="meta l">42.518764° N<br>2.456774° E</p>
+      
+      <a class="cta" href="#collection">Voir la collection</a>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="track"><span>ATØME · NOUVELLE COLLECTION BIENTOT DISPONIBLES · YOU CAN-COME BACK · ATØME · NOUVELLE COLLECTION BIENTOT DISPONIBLES · YOU CAN-COME BACK · ATØME · NOUVELLE COLLECTION BIENTOT DISPONIBLES · YOU CAN-COME BACK · </span><span>ATØME · NOUVELLE COLLECTION BIENTOT DISPONIBLES. · YOU CAN-COME BACK. · ATØME · NOUVELLE COLLECTION BIENTOT DISPONIBLES. · YOU CAN-COME BACK. · ATØME · NOUVELLE COLLECTION BIENTOT DISPONIBLES. · YOU CAN-COME BACK. · </span></div></div>
+
+    <section id="collection">
+      <h2>Collection</h2>
+      <div class="grid" id="list">
+      <article class="prod">
+        <a class="vis" href="produit-tshirt-noir.html">
+          <div class="shape tee black"><img class="art" src="images/dos.jpg" alt="T-shirt noir ATØME" loading="lazy"></div>
+          <img class="photo" data-photo="tshirt-noir" data-hover="images/tshirt-noir-2.jpg" alt="T-shirt noir ATØME" loading="lazy">
+        </a>
+        <div class="info">
+          <div class="top"><div><b><a href="produit-tshirt-noir.html">T-shirt noir ATØME</a></b><small>Imprimé dos · coton épais</small></div><span class="price">39 €</span></div>
+          <div class="sizes" role="group" aria-label="Taille"><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
+          <small class="stock">Choisis une taille</small>
+          <button type="button" class="add snipcart-add-item"
+            data-item-id="tshirt-noir" data-item-name="T-shirt noir ATØME" data-item-price="39.00"
+            data-item-url="/" data-item-image="/produit/t-shirt_noir.png" data-item-description="Imprimé dos · coton épais"
+            data-item-custom1-name="Taille" data-item-custom1-options="S|M|L|XL">Ajouter au panier</button>
+        </div>
+      </article>
+      <article class="prod">
+        <a class="vis" href="produit-tshirt-blanc.html">
+          <div class="shape tee white"><img class="art" src="images/dos.jpg" alt="T-shirt blanc ATØME" loading="lazy"></div>
+          <img class="photo" data-photo="tshirt-blanc" data-hover="images/tshirt-blanc-2.jpg" alt="T-shirt blanc ATØME" loading="lazy">
+        </a>
+        <div class="info">
+          <div class="top"><div><b><a href="produit-tshirt-blanc.html">T-shirt blanc ATØME</a></b><small>Imprimé dos · coton épais</small></div><span class="price">39 €</span></div>
+          <div class="sizes" role="group" aria-label="Taille"><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
+          <small class="stock">Choisis une taille</small>
+          <button type="button" class="add snipcart-add-item"
+            data-item-id="tshirt-blanc" data-item-name="T-shirt blanc ATØME" data-item-price="39.00"
+            data-item-url="/" data-item-image="/produit/t-shirt_blanc.jpg" data-item-description="Imprimé dos · coton épais"
+            data-item-custom1-name="Taille" data-item-custom1-options="S|M|L|XL">Ajouter au panier</button>
+        </div>
+      </article>
+      <article class="prod">
+        <a class="vis" href="produit-pull-blanc.html">
+          <div class="shape pull white"><img class="art" src="images/logo.png" alt="Pull blanc ATØME" loading="lazy"></div>
+          <img class="photo" data-photo="pull-blanc" data-hover="images/pull-blanc-2.jpg" alt="Pull blanc ATØME" loading="lazy">
+        </a>
+        <div class="info">
+          <div class="top"><div><b><a href="produit-pull-blanc.html">Pull blanc ATØME</a></b><small>Logo poitrine · molleton</small></div><span class="price">79 €</span></div>
+          <div class="sizes" role="group" aria-label="Taille"><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
+          <small class="stock">Choisis une taille</small>
+          <button type="button" class="add snipcart-add-item"
+            data-item-id="pull-blanc" data-item-name="Pull blanc ATØME" data-item-price="79.00"
+            data-item-url="/" data-item-image="/produit/pull_blanc.jpg" data-item-description="Logo poitrine · molleton"
+            data-item-custom1-name="Taille" data-item-custom1-options="S|M|L|XL">Ajouter au panier</button>
+        </div>
+      </article>
+      <article class="prod">
+        <a class="vis" href="produit-pull-noir.html">
+          <div class="shape pull black"><img class="art" src="images/logo.png" alt="Pull noir ATØME" loading="lazy"></div>
+          <img class="photo" data-photo="pull-noir" data-hover="images/pull-noir-2.jpg" alt="Pull noir ATØME" loading="lazy">
+        </a>
+        <div class="info">
+          <div class="top"><div><b><a href="produit-pull-noir.html">Pull noir ATØME</a></b><small>Logo poitrine · molleton</small></div><span class="price">79 €</span></div>
+          <div class="sizes" role="group" aria-label="Taille"><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
+          <small class="stock">Choisis une taille</small>
+          <button type="button" class="add snipcart-add-item"
+            data-item-id="pull-noir" data-item-name="Pull noir ATØME" data-item-price="79.00"
+            data-item-url="/" data-item-image="/produit/pull_noir.jpg" data-item-description="Logo poitrine · molleton"
+            data-item-custom1-name="Taille" data-item-custom1-options="S|M|L|XL">Ajouter au panier</button>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section id="univers" class="univers">
+      <p class="big">Là où le réseau s’arrête, la vue commence.</p>
+      <p>ATØME, Ce que l'on porte pour gravir, même sans quitter le sol.</p>
+      <p class="big">You can-Come back...</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="news">
+      <form id="news"
+        action="https://bc3869fc.sibforms.com/serve/MUIFANs7KmLNp9ZBPHSIZHfLTjCMSWjQ2gXYV7Ic5oxFViejeRFrMxbS3USS0bNkHdV-eigs3mp69O-7p6KpRp3dbK1V70deivo2jO2opGpWPe8GuGfQlfGTvw1OgQWSM_DVVNAaPl33U3jH-x0g5UoWtfReDOiQlQd4B6N_EuIIsYmGDhxySibpAwSl3yog5zg0_7v70eulFZZ6lQ=="
+        method="POST">
+        <label class="consent"><input type="checkbox" required> J’accepte de recevoir les mails de ATØME (désinscription
+          possible à tout moment).</label>
+        <div class="row">
+          <input type="text" name="PRENOM" placeholder="Ton prénom" aria-label="Ton prénom">
+        </div>
+        <div class="row">
+          <input type="email" name="EMAIL" placeholder="Ton e-mail" aria-label="Ton e-mail" required>
+          <button type="submit">S’inscrire</button>
+        </div>
+        <input type="text" name="email_address_check" value="" hidden>
+        <input type="hidden" name="locale" value="fr">
+      </form>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </div>
+    <p class="legal"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></p>
+    <p>© 2026 ATØME · 45.7640° N, 6.6933° E</p>
+  </footer>
+
+        <script>
+    /* Menu mobile */
+    var bg = document.getElementById('burger'), nv = document.querySelector('header nav');
+    bg.onclick = function () { bg.setAttribute('aria-expanded', String(nv.classList.toggle('open'))); };
+    nv.onclick = function () { nv.classList.remove('open'); bg.setAttribute('aria-expanded', 'false'); };
+
+    /* Inscription newsletter : envoi à Brevo sans quitter la page */
+    document.getElementById('news').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = this, b = f.querySelector('button[type=submit]'), msg = document.getElementById('msg');
+      b.disabled = true; msg.textContent = 'Envoi…';
+      fetch(f.action, {method: 'POST', mode: 'no-cors', body: new FormData(f)})
+        .then(function () {
+          f.hidden = true;
+          msg.textContent = 'Merci ! Ton inscription est enregistrée. Surveille ta boîte mail.';
+        })
+        .catch(function () {
+          msg.textContent = 'Une erreur est survenue, réessaie.';
+          b.disabled = false;
+        });
+    });
+  </script>
+</body>
+
+</html>

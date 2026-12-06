@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panier · ATØME</title>
+<link rel="icon" href="logo-atome.png">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=JetBrains+Mono:wght@400;500&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style(1).css">
+<link rel="stylesheet" href="cart.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="ATØME, accueil"><img src="logo-atome.png" alt="ATØME"></a>
+  <nav><a href="index.html#collection">Collection</a><a href="index.html#univers">Univers</a><a href="index.html#contact">Contact</a></nav>
+</header>
+
+<main class="cart-page">
+  <h1>Panier</h1>
+  <div id="lines"></div>
+  <div id="summary" hidden>
+    <div class="total"><span>Total</span><b id="total"></b></div>
+    <div class="cart-actions">
+      <button id="clear" type="button">Vider le panier</button>
+      <button id="pay" type="button" disabled>Passer au paiement (bientôt)</button>
+    </div>
+    <p class="note">Les quantités sont limitées par le stock disponible.</p>
+  </div>
+</main>
+
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script>
+var lines = document.getElementById('lines'), summary = document.getElementById('summary');
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function btn(label, aria, fn, disabled){ var b = el('button', '', label); b.type = 'button'; b.setAttribute('aria-label', aria); b.disabled = !!disabled; b.onclick = fn; return b; }
+function render(){
+  var cart = cleanCart(), keys = Object.keys(cart), total = 0;
+  lines.textContent = '';
+  if (!keys.length){
+    summary.hidden = true;
+    lines.appendChild(el('p', '', 'Ton panier est vide.'));
+    var a = el('a', 'cta', 'Voir la collection'); a.href = 'index.html#collection'; lines.appendChild(a);
+    return;
+  }
+  keys.forEach(function(k){
+    var kk = parseKey(k), p = PRODUCTS[kk.id], q = cart[k], max = stockOf(k), label = p.name + ' (' + kk.size + ')'; total += p.price * q;
+    var row = el('div', 'line'), img = el('img'); img.src = p.photo || p.img; img.alt = '';
+    var info = el('div'); info.appendChild(el('b', '', p.name));
+    info.appendChild(el('small', '', 'Taille ' + kk.size + ' · ' + p.price + ' €'));
+    var qty = el('div', 'qty');
+    qty.appendChild(btn('−', 'Retirer un ' + label, function(){ setQty(k, q - 1); render(); }));
+    qty.appendChild(el('span', '', String(q)));
+    qty.appendChild(btn('+', 'Ajouter un ' + label, function(){ setQty(k, q + 1); render(); }, q >= max));
+    info.appendChild(qty);
+    if (q >= max) info.appendChild(el('small', '', 'Stock maximum atteint'));
+    var right = el('div', 'right'); right.appendChild(el('b', '', (p.price * q) + ' €'));
+    right.appendChild(el('br'));
+    right.appendChild(btn('Retirer', 'Retirer ' + label + ' du panier', function(){ setQty(k, 0); render(); }));
+    row.appendChild(img); row.appendChild(info); row.appendChild(right);
+    lines.appendChild(row);
+  });
+  document.getElementById('total').textContent = total + ' €';
+  summary.hidden = false;
+}
+document.getElementById('clear').onclick = function(){ saveCart({}); render(); };
+render();
+</script>
+</body>
+</html>
