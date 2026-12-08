@@ -75,3 +75,22 @@ function initShop() {
   });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShop); else initShop();
+
+/* Complète le look : suggestions sous la fiche produit */
+(function () {
+  var N = {'tshirt-noir': ['T-shirt noir ATØME', '39 €'], 'tshirt-blanc': ['T-shirt blanc ATØME', '39 €'], 'pull-blanc': ['Pull blanc ATØME', '79 €'], 'pull-noir': ['Pull noir ATØME', '79 €']};
+  function run() {
+    var pdp = document.querySelector('.pdp'), add = document.querySelector('.pdp .add');
+    if (!pdp || !add) return;
+    var me = add.getAttribute('data-item-id'), sec = document.createElement('section'), g = document.createElement('div'), h = document.createElement('h2');
+    sec.className = 'more'; g.className = 'more-grid'; h.textContent = 'Complète le look'; sec.appendChild(h); sec.appendChild(g);
+    Object.keys(N).filter(function (k) { return k !== me; }).forEach(function (k) {
+      var a = document.createElement('a'), im = document.createElement('img'), n = document.createElement('span'), p = document.createElement('span');
+      a.href = 'produit-' + k + '.html'; im.alt = N[k][0]; im.loading = 'lazy'; im.src = PHOTOS[k] || '';
+      n.textContent = N[k][0]; p.textContent = N[k][1];
+      a.appendChild(im); a.appendChild(n); a.appendChild(p); g.appendChild(a);
+    });
+    pdp.parentNode.insertBefore(sec, pdp.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
