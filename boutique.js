@@ -7,12 +7,7 @@ var PHOTOS = {
 };
 /* Boutique ATØME : panier Snipcart, choix de la taille, photos au survol.
    Mets ta clé API publique Snipcart UNE SEULE FOIS ici. */
-var PHOTO_FILES = {
-  'tshirt-noir': 'produit/t-shirt_noir.png',
-  'tshirt-blanc': 'produit/t-shirt_blanc.jpg',
-  'pull-blanc': 'produit/pull_blanc.jpg',
-  'pull-noir': 'produit/pull_noir.jpg'
-};
+var PHOTO_FILES = { 'tshirt-noir': 'images/tshirt-noir.jpg', 'tshirt-blanc': 'images/tshirt-blanc.jpg', 'pull-blanc': 'images/pull-blanc.jpg', 'pull-noir': 'images/pull-noir.jpg' };
 var SNIPCART_KEY = 'COLLE_ICI_TA_CLE_API_PUBLIQUE_SNIPCART';
 var SNIPCART_VERSION = '3.7.1';
 document.documentElement.classList.add('js');
@@ -49,12 +44,22 @@ function initShop() {
     im.src = im.dataset.main || (window.PHOTOS && PHOTOS[id]) || '';
   });
   initReveal();
-  var base = 'https://cdn.snipcart.com/themes/v' + SNIPCART_VERSION + '/default/snipcart.';
-  var d = document.createElement('div');
-  d.hidden = true; d.id = 'snipcart'; d.setAttribute('data-api-key', SNIPCART_KEY); d.setAttribute('data-config-modal-style', 'side');
-  document.body.appendChild(d);
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'css'; document.head.appendChild(l);
-  var s = document.createElement('script'); s.async = true; s.src = base + 'js'; document.body.appendChild(s);
+  var checkoutReady = !!SNIPCART_KEY && SNIPCART_KEY.indexOf('COLLE_ICI') !== 0;
+  if (checkoutReady) {
+    var base = 'https://cdn.snipcart.com/themes/v' + SNIPCART_VERSION + '/default/snipcart.';
+    var d = document.createElement('div');
+    d.hidden = true; d.id = 'snipcart'; d.setAttribute('data-api-key', SNIPCART_KEY); d.setAttribute('data-config-modal-style', 'side');
+    document.body.appendChild(d);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'css'; document.head.appendChild(l);
+    var s = document.createElement('script'); s.async = true; s.src = base + 'js'; document.body.appendChild(s);
+    document.querySelectorAll('.cartlink').forEach(function (link) { link.href = '#'; });
+  } else {
+    document.querySelectorAll('.cartlink').forEach(function (link) {
+      link.href = 'panier.html';
+      link.classList.remove('snipcart-checkout');
+      link.setAttribute('aria-label', 'Voir le panier');
+    });
+  }
 
   document.querySelectorAll('.prod, .pdp').forEach(function (box) {
     var add = box.querySelector('.add'), msg = box.querySelector('.stock'), btns = box.querySelectorAll('.sizes button');
@@ -65,6 +70,21 @@ function initShop() {
         msg.textContent = '';
       };
     });
+    if (!checkoutReady && add) {
+      add.classList.remove('snipcart-add-item');
+      add.addEventListener('click', function (e) {
+        e.preventDefault();
+        var size = add.getAttribute('data-item-custom1-value');
+        var id = add.getAttribute('data-item-id');
+        if (!size) { msg.textContent = 'Choisis d’abord une taille.'; return; }
+        if (window.addToCart && addToCart(id + '|' + size)) {
+          if (window.updateBadge) updateBadge();
+          msg.textContent = 'Ajouté au panier.';
+        } else {
+          msg.textContent = 'Le stock disponible pour cette taille est atteint.';
+        }
+      });
+    }
     var ph = box.querySelector('.prod .photo[data-hover], .photo[data-hover]');
     if (ph && box.classList.contains('prod')) {
       var main = ph.getAttribute('src'), hv = ph.dataset.hover, ok = false, t = new Image();
@@ -73,6 +93,7 @@ function initShop() {
       box.onmouseleave = function () { if (ph.parentNode) ph.src = ph.dataset.main; };
     }
   });
+  if (!checkoutReady && window.updateBadge) updateBadge();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShop); else initShop();
 

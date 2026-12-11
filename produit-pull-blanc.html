@@ -8,18 +8,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=JetBrains+Mono:wght@400;500&family=Kaushan+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="cart.css">
-<script src="boutique.js"></script>
+<script src="products.js" defer></script>
+<script src="cart.js" defer></script>
+<script src="boutique.js" defer></script>
 </head>
-<body>
+<body class="interior">
 <header>
-  <a class="brand" href="index.html" aria-label="ATØME, accueil"><img src="logo-atome.png" alt="ATØME"></a>
-  <nav><a href="index.html#collection">Collection</a><a href="index.html#univers">Univers</a><a href="index.html#contact">Contact</a></nav>
-  <div class="tools"><a class="cartlink snipcart-checkout" href="#" aria-label="Voir le panier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg><span class="snipcart-items-count">0</span></a></div>
+  <a class="brand" href="index.html" aria-label="ATØME, accueil"><img src="logo-atome-noir.png" alt="ATØME"></a>
+  <nav><a href="index.html#collection">Collection</a><a href="index.html#univers">Univers</a><a href="index.html#apropos">À propos</a><a href="index.html#contact">Contact</a></nav>
+  <div class="tools"><a class="cartlink snipcart-checkout" href="panier.html" aria-label="Voir le panier"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg><span id="cart" class="snipcart-items-count" hidden>0</span></a></div>
 </header>
 <main class="pdp">
   <div class="gal">
-    <div class="vis"><div class="shape pull white"><img class="art" src="images/logo.png" alt="Pull blanc ATØME"></div><img class="photo" data-photo="pull-blanc" alt="Pull blanc ATØME"></div>
-    <div class="vis"><img class="photo" src="images/pull-blanc-2.jpg" alt="Pull blanc ATØME, deuxième vue" onerror="this.parentNode.remove()"></div>
+    <div class="vis"><div class="shape pull white"><img class="art" src="logo-atome-noir.png" alt="Pull blanc ATØME"></div><img class="photo" data-photo="pull-blanc" alt="Pull blanc ATØME"></div>
+    
   </div>
   <div>
     <a class="crumb" href="index.html#collection">← Collection</a>
@@ -30,7 +32,7 @@
     <small class="stock">Choisis une taille</small>
     <button type="button" class="add snipcart-add-item"
       data-item-id="pull-blanc" data-item-name="Pull blanc ATØME" data-item-price="79.00"
-      data-item-url="/produit-pull-blanc.html" data-item-image="/produit/pull_blanc.jpg" data-item-description="Logo poitrine · molleton"
+      data-item-url="/produit-pull-blanc.html" data-item-image="images/pull-blanc.jpg" data-item-description="Logo poitrine · molleton"
       data-item-custom1-name="Taille" data-item-custom1-options="S|M|L|XL">Ajouter au panier</button>
     <details><summary>Composition et entretien</summary><p><span class="todo">[À COMPLÉTER : matière, grammage, conseils de lavage]</span></p></details>
     <details><summary>Guide des tailles</summary><p><span class="todo">[À COMPLÉTER : mesures de chaque taille]</span></p></details>

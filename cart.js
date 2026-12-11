@@ -34,4 +34,4 @@ function setQty(k, q){
   if (q <= 0) delete c[k]; else if (stockOf(k)) c[k] = Math.min(q, stockOf(k));
   saveCart(c);
 }
-function updateBadge(){ var el = document.getElementById('cart'), n = cartCount(); if (el){ el.textContent = n; el.hidden = !n; } }
+function updateBadge(){ var el = document.getElementById('cart'), n = cartCount(); if (el){ el.textContent = n; el.hidden = !n; } var link = document.querySelector('.cartlink'); if (link) link.setAttribute('aria-label', n ? 'Voir le panier (' + n + (n === 1 ? ' article)' : ' articles)') : 'Voir le panier'); }
